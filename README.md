@@ -1,5 +1,12 @@
 # Auto Report Creator
 
+[![CI](https://github.com/k-horikawa-dale/auto-report-creator/actions/workflows/ci.yml/badge.svg)](https://github.com/k-horikawa-dale/auto-report-creator/actions/workflows/ci.yml)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](#)
+
+**[English](README.md)** · [日本語](README.ja.md)
+
 Turn a chat transcript into a report someone will actually read.
 
 Paste a ChatGPT or Claude conversation, a Slack dump, or any text with speaker labels, and get
@@ -54,12 +61,17 @@ Get this:
 - Still unclear whether pgbouncer is needed at higher traffic. ^[message 6]
 ```
 
+Or `--format html` for a standalone page with no external assets - emailable, committable as a
+CI artifact, and dark mode follows the reader's system setting:
+
+<img src="docs/example-report.png" alt="Example HTML report" width="700">
+
 ## Install
 
 Clone it and run it:
 
 ```bash
-git clone https://github.com/YOUR-NAME/auto-report-creator.git
+git clone https://github.com/k-horikawa-dale/auto-report-creator.git
 cd auto-report-creator
 python3 skills/auto-report-creator/scripts/generate_report.py skills/auto-report-creator/assets/samples/async-migration.md
 ```

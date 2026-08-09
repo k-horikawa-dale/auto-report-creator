@@ -1,5 +1,11 @@
 # Auto Report Creator
 
+[![CI](https://github.com/k-horikawa-dale/auto-report-creator/actions/workflows/ci.yml/badge.svg)](https://github.com/k-horikawa-dale/auto-report-creator/actions/workflows/ci.yml)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+[English](README.md) · **[日本語](README.ja.md)**
+
 チャット履歴を、人が実際に読むレポートに変換します。
 
 ChatGPT や Claude の会話、Slack のログ、話者ラベル付きのテキストを渡すと、エグゼクティブ
@@ -55,7 +61,7 @@ python3 skills/auto-report-creator/scripts/generate_report.py chat.md
 ## インストール
 
 ```bash
-git clone https://github.com/YOUR-NAME/auto-report-creator.git
+git clone https://github.com/k-horikawa-dale/auto-report-creator.git
 cd auto-report-creator
 python3 skills/auto-report-creator/scripts/generate_report.py skills/auto-report-creator/assets/samples/ja-payment-migration.md
 ```
