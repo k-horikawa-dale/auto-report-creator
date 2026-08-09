@@ -1,0 +1,4 @@
+interface:
+  display_name: "Auto Report Creator"
+  short_description: "Turn chat logs into structured reports"
+  default_prompt: "Use $auto-report-creator to turn this chat transcript into an executive report."
