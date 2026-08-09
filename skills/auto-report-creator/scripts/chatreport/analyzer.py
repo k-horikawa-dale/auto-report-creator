@@ -14,6 +14,9 @@ from . import textutil as tu
 # --------------------------------------------------------------------------- #
 # cue phrases
 # --------------------------------------------------------------------------- #
+# Japanese cues are grouped by the grammatical pattern real decisions take, not by
+# textbook forms. These were derived from actual working-session transcripts where
+# the earlier "\u3057\u307e\u3057\u3087\u3046"-style patterns missed the most consequential sentences.
 DECISION_CUES = [
     (r"\bwe(?:'ll| will| should| are going to| decided to| agreed to)\b", 3.0),
     (r"\blet'?s\s+(?:go with|use|stick with|do|ship|adopt)\b", 3.0),
@@ -23,6 +26,21 @@ DECISION_CUES = [
     (r"\bI(?:'ll| will)\s+(?:use|go with|switch|implement)\b", 2.0),
     (r"(?:\u3053\u3046|\u3053\u306e\u65b9\u91dd\u3067|\u3053\u3061\u3089\u3067)\u3044\u304d\u307e\u3059|\u306b\u6c7a\u3081\u307e\u3057\u305f|\u65b9\u91dd\u3068\u3057\u3066|\u7d50\u8ad6", 3.0),
     (r"\u63a1\u7528\u3057\u307e\u3059|\u63a1\u7528\u3059\u308b|\u3067\u9032\u3081\u307e\u3059|\u3067\u3044\u304d\u307e\u3059|\u3068\u3057\u307e\u3057\u3087\u3046", 2.5),
+    # "\u3053\u3068\u306b\u3057\u307e\u3057\u305f" / "\u3088\u3046\u306b\u3057\u307e\u3059" - the most common way a settled choice is stated
+    (r"\u3053\u3068\u306b\u3057\u307e\u3057\u305f|\u3053\u3068\u306b\u3057\u307e\u3059|\u3088\u3046\u306b\u3057\u307e\u3057\u305f|\u3088\u3046\u306b\u3057\u307e\u3059", 3.0),
+    # switching / revising an earlier plan
+    (r"\u306b\u5207\u308a\u66ff\u3048\u307e\u3059|\u306b\u5207\u308a\u66ff\u3048\u307e\u3057\u305f|\u306b\u6539\u3081\u307e\u3057\u305f|\u306b\u5909\u66f4\u3057\u307e\u3057\u305f|\u306b\u898b\u76f4\u3057\u307e\u3057\u305f", 3.0),
+    # selecting an option
+    (r"\u3092\u9078\u3073\u307e\u3057\u305f|\u3092\u9078\u629e\u3057\u307e\u3057\u305f|\u306b\u3057\u307e\u3059\u3002|\u3092\u4f7f\u3046\u65b9\u5411\u3067|\u3092\u63a1\u308a\u307e\u3059", 2.5),
+    # ruling an option out is a decision too
+    (r"\u306f\u4f7f\u308f\u306a\u3044|\u306f\u898b\u9001\u308a|\u306f\u53d6\u308a\u3084\u3081|\u306f\u4e0d\u8981\u3067\u3059", 2.5),
+    (r"\u6700\u7d42\u7684\u306b|\u6700\u7d42\u7684\u306a\u5224\u65ad|\u5408\u610f\u3057\u307e\u3057\u305f|\u78ba\u5b9a\u3067\u3059", 2.5),
+    # Conversational English. People write "settled on", not "we have decided to".
+    (r"\bsettled on\b|\blanded on\b|\bwent with\b|\bended up (?:with|going|using|choosing)\b", 2.5),
+    (r"\b(?:switching|moving|migrating) to\b", 2.5),
+    (r"\b(?:we|I)(?:'re| are| am)?\s*not (?:going to|gonna)\s+(?:use|do|ship|add|build)\b", 2.5),
+    (r"\bruled out\b|\bin favou?r of\b", 2.5),
+    (r"\bthat(?:'s| is) the (?:approach|plan|direction)\b", 2.5),
 ]
 
 ACTION_CUES = [
@@ -33,6 +51,14 @@ ACTION_CUES = [
     (r"^\s*(?:\d+[.)]|[-*])\s+(?:add|create|write|update|fix|run|install|configure|deploy|test|check|verify|review)\b", 2.5),
     (r"\u3057\u3066\u304f\u3060\u3055\u3044|\u3059\u308b\u5fc5\u8981|\u5fc5\u8981\u304c\u3042\u308a\u307e\u3059|\u6b21\u306e\u30b9\u30c6\u30c3\u30d7|\u3059\u3079\u304d\u3067\u3059", 2.5),
     (r"\u5bfe\u5fdc\u3057\u307e\u3059|\u8ffd\u52a0\u3057\u307e\u3059|\u4fee\u6b63\u3057\u307e\u3059|\u5b9f\u88c5\u3057\u307e\u3059|\u691c\u8a3c\u3057\u307e\u3059", 2.5),
+    # causative "\u5bfe\u5fdc\u3055\u305b\u307e\u3059" and "\u3057\u3066\u304a\u304d\u307e\u3059" forms
+    (r"\u3055\u305b\u307e\u3059\u3002|\u3055\u305b\u307e\u3057\u305f\u3002|\u3057\u3066\u304a\u304d\u307e\u3059|\u3057\u3066\u304a\u304d\u307e\u3057\u305f", 2.5),
+    # generic "<verb>\u3057\u307e\u3059" commitments seen in working sessions
+    (r"\u8ffd\u8a18\u3057\u307e\u3059|\u5c0e\u5165\u3057\u307e\u3059|\u4f5c\u6210\u3057\u307e\u3059|\u524a\u9664\u3057\u307e\u3059|\u79fb\u884c\u3057\u307e\u3059|\u66f4\u65b0\u3057\u307e\u3059|\u8abf\u6574\u3057\u307e\u3059|\u62e1\u5145\u3057\u307e\u3059", 2.5),
+    (r"\u304a\u9858\u3044\u3057\u307e\u3059|\u3054\u78ba\u8a8d\u304f\u3060\u3055\u3044|\u5fd8\u308c\u305a\u306b", 2.0),
+    (r"\blet(?:'s| us)\s+(?:add|create|write|update|fix|run|check|document|test|track)\b", 2.5),
+    (r"\bworth (?:adding|doing|checking|testing|documenting|tracking)\b", 2.5),
+    (r"\bneeds? (?:a )?follow[- ]?up\b|\bfollow[- ]?up:", 2.5),
 ]
 
 OPEN_QUESTION_CUES = [
@@ -45,11 +71,22 @@ OPEN_QUESTION_CUES = [
 PROBLEM_CUES = [
     (r"\b(?:error|fails?|failing|failed|broken|bug|crash|exception|doesn'?t work|not working|issue|problem)\b", 2.0),
     (r"\u30a8\u30e9\u30fc|\u5931\u6557|\u52d5\u304b\u306a\u3044|\u4e0d\u5177\u5408|\u554f\u984c|\u843d\u3061\u308b", 2.0),
+    # bugs described as something being missed or broken, without the word "\u30a8\u30e9\u30fc"
+    (r"\u53d6\u308a\u3053\u307c\u3057|\u629c\u3051\u843d\u3061|\u6f0f\u308c\u3066|\u8aa4\u691c\u77e5|\u610f\u56f3\u3057\u306a\u3044|\u60f3\u5b9a\u5916", 2.5),
+    (r"\u901a\u3089\u306a\u3044|\u901a\u3089\u306a\u304f\u306a|\u58ca\u308c\u3066|\u6b62\u307e\u3063\u3066|\u9045\u3044\u3067\u3059|\u30bf\u30a4\u30e0\u30a2\u30a6\u30c8", 2.5),
+    # Symptoms described without the word "error"
+    (r"\b(?:dropping|drops|skipped|skipping|missed|missing|swallow(?:s|ed)?)\b.*\b(?:label|case|event|record|message|input|value)s?\b", 2.5),
+    (r"\bno longer (?:passes|works|builds|runs)\b|\bstopped working\b|\bregressed\b", 2.5),
+    (r"\btiming out\b|\btimes out\b|\bhangs?\b|\bstalls?\b|\bflaky\b", 2.5),
 ]
 
 SOLUTION_CUES = [
     (r"\b(?:fixed|resolved|works now|solved|the fix is|root cause|because|turns out|the issue was)\b", 2.0),
     (r"\u89e3\u6c7a|\u4fee\u6b63\u3057\u307e\u3057\u305f|\u539f\u56e0\u306f|\u76f4\u308a\u307e\u3057\u305f|\u52d5\u304d\u307e\u3057\u305f", 2.0),
+    (r"\u539f\u56e0\u3067\u3057\u305f|\u539f\u56e0\u3092\u7279\u5b9a|\u5bfe\u51e6\u3057\u307e\u3057\u305f|\u5fa9\u65e7\u3057\u307e\u3057\u305f|\u901a\u308b\u3088\u3046\u306b\u306a\u308a\u307e\u3057\u305f", 2.5),
+    (r"\u3067\u89e3\u6d88|\u56de\u907f\u3057\u307e\u3057\u305f|\u30ef\u30fc\u30af\u30a2\u30e9\u30a6\u30f3\u30c9", 2.0),
+    (r"\bturned out to be\b|\bculprit\b|\bdid the trick\b|\bthat sorted it\b", 2.5),
+    (r"\bworks? (?:after|once|when)\b|\bpasses now\b|\bgreen now\b", 2.5),
 ]
 
 _COMPILED = {

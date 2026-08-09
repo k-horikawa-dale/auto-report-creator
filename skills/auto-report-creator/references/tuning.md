@@ -42,6 +42,33 @@ Patterns are compiled case-insensitively. Japanese cues are written as literal a
 Raising a weight makes a section more inclusive; raising the `min_score` argument in `_collect`
 makes every section stricter.
 
+### Write cues for how people actually type
+
+The cue lists were rebuilt after running the tool on real working sessions. The textbook forms
+(`we have decided to`, `としましょう`) turned out to be rare; the sentences carrying the real
+decisions used conversational forms instead:
+
+| Missed before | Pattern class |
+| --- | --- |
+| `そちらに切り替えます` | switching away from an earlier plan |
+| `ORM は使わないことにしました` | ruling an option out |
+| `設計に改めました` | revising a design |
+| `Settled on the connection pool approach.` | informal commitment |
+| `Turned out to be a heartbeat timeout.` | root cause without the word "cause" |
+| `The parser was dropping heading-style labels.` | bug without the word "error" |
+
+Two lessons worth keeping when adding cues:
+
+- **Negative decisions are decisions.** "We are not going to use the ORM" settles a question as
+  firmly as choosing something does.
+- **Guard against false positives explicitly.** Every cue addition should be checked against
+  neutral sentences ("Here is the stack trace", "ログを貼り付けます") to confirm they stay
+  unflagged. `tests/test_real_transcripts.py` includes those negative cases.
+
+When a real transcript produces a report with an obvious gap, add the sentence to
+`tests/test_real_transcripts.py` before changing any pattern. That file exists to keep cue
+coverage anchored to observed language rather than imagined language.
+
 ## Keywords and topics
 
 `textutil.keyword_scores` runs TF-IDF over per-message documents. Terms appearing in almost

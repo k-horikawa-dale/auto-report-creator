@@ -183,9 +183,19 @@ pipeline supplies the ground truth; the model supplies the voice.
 python3 -m unittest discover -s skills/auto-report-creator/tests -v
 ```
 
-88 tests cover parsing, redaction, analysis, rendering and the CLI. One test asserts that every
+104 tests cover parsing, redaction, analysis, rendering and the CLI. One test asserts that every
 sentence in a report appears verbatim in the source transcript - the extractive guarantee is
 enforced, not just documented.
+
+`tests/test_real_transcripts.py` holds regression cases taken from real working sessions. Running
+the tool on an actual Japanese engineering chat surfaced a systematic gap: the cue phrases matched
+textbook forms like `としましょう` but missed how people really write - `そちらに切り替えます`,
+`ORM は使わないことにしました`, `Settled on the connection pool approach.` On that transcript the
+report captured 1 decision where a human would have found 4. Fixing the cues brought it to 4 with
+no new false positives on neutral sentences.
+
+If a transcript of yours produces a report that misses something obvious, that sentence is the
+most valuable thing you can contribute.
 
 Extending it:
 
